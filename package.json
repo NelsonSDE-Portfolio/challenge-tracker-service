@@ -1,0 +1,43 @@
+{
+  "name": "challenge-tracker-service",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AWS serverless backend for challenge-tracker (CDK + Hono Lambda + Cognito)",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "challenge-tracker-service": "bin/app.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest",
+    "synth:dev": "cdk synth \"ChallengeTracker-dev/*\"",
+    "synth:prod": "cdk synth \"ChallengeTracker-prod/*\"",
+    "deploy:dev": "cdk deploy \"ChallengeTracker-dev/**\" --require-approval never",
+    "deploy:prod": "cdk deploy \"ChallengeTracker-prod/**\" --require-approval broadening",
+    "diff:dev": "cdk diff \"ChallengeTracker-dev/**\"",
+    "diff:prod": "cdk diff \"ChallengeTracker-prod/**\"",
+    "destroy:dev": "cdk destroy \"ChallengeTracker-dev/**\" --force",
+    "lambda:install": "pnpm --dir lambda install"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^22.0.0",
+    "aws-cdk": "^2.247.0",
+    "esbuild": "^0.24.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.247.0",
+    "constructs": "^10.4.0",
+    "source-map-support": "^0.5.21"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

@@ -1,0 +1,48 @@
+name: Deploy (prod)
+
+# Prod is manual-only — no auto-deploy on push to main. Trigger via the
+# Actions UI or `gh workflow run deploy-prod.yml`.
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: prod # configure this environment in GitHub repo settings with a required reviewer
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (root)
+        run: pnpm install --frozen-lockfile
+
+      - name: Install (lambda)
+        run: pnpm --dir lambda install --frozen-lockfile
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-2
+
+      - name: CDK diff (prod)
+        run: pnpm diff:prod
+
+      - name: CDK deploy (prod)
+        run: pnpm deploy:prod

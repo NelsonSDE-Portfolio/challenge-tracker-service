@@ -1,0 +1,6 @@
+# NOTE: this file is for pnpm 11's allowBuilds approval, NOT a real
+# workspace declaration. There is no `packages:` list — `lambda/` is an
+# intentionally independent install with its own lockfile so the CDK
+# NodejsFunction bundling resolves lambda runtime deps in isolation.
+allowBuilds:
+  esbuild: true
